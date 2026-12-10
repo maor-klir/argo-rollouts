@@ -1,4 +1,4 @@
-# Setting up Traefik with Kubernetes Gateway API on Minikube
+# Setting up Traefik with the Kubernetes Gateway API
 
 This guide provides a step-by-step walkthrough for installing and configuring Traefik Proxy as a Kubernetes Gateway provider on Minikube, and setting up the Argo Rollouts Gateway API plugin.
 
@@ -7,12 +7,12 @@ This guide provides a step-by-step walkthrough for installing and configuring Tr
 ## Prerequisites
 
 - **Minikube**: A local Kubernetes cluster.
-- **Kubectl**: Kubernetes command-line tool.
+- **kubectl**: Kubernetes command-line tool.
 - **Helm**: Package manager for Kubernetes.
 
-## Step 1: Start Minikube
+## Step 1: Start minikube
 
-Start your Minikube cluster.
+Start our Minikube cluster.
 
 ```bash
 minikube start
@@ -26,9 +26,9 @@ Traefik will be configured to use the Kubernetes Gateway API. The Custom Resourc
 kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.4.0/standard-install.yaml
 ```
 
-## Step 3: Prepare Traefik Configuration
+## Step 3: Prepare the Traefik configuration
 
-### 3.1 Add Helm Repository
+### 3.1 Add the Helm repository
 
 Add the official Traefik Helm chart repository:
 
@@ -37,7 +37,7 @@ helm repo add traefik https://traefik.github.io/charts
 helm repo update
 ```
 
-### 3.2 Create Namespace
+### 3.2 Create the namespace
 
 Create a dedicated namespace for Traefik:
 
@@ -107,9 +107,9 @@ helm upgrade traefik traefik/traefik \
   --values values/values-traefik.yaml
 ```
 
-## Step 5: Deploy Demo Application
+## Step 5: Deploy a demo application
 
-### 5.1 Deploy `whoami` App
+### 5.1 Deploy the `whoami` app
 
 Create a `whoami.yaml` file:
 
@@ -153,7 +153,7 @@ Apply it:
 kubectl apply -f whoami.yaml
 ```
 
-### 5.2 Create HTTPRoute
+### 5.2 Create the HTTPRoute
 
 Create a `whoami-route.yaml` to route traffic via the Gateway:
 
@@ -184,11 +184,11 @@ Apply it:
 kubectl apply -f whoami-route.yaml
 ```
 
-## Step 6: Access the Application
+## Step 6: Access the application
 
-### 6.1 Start Minikube Tunnel
+### 6.1 Start the minikube tunnel
 
-Traefik is deployed as a `LoadBalancer` service. To assign it an external IP on your local machine, you must run `minikube tunnel`.
+Traefik is deployed as a `LoadBalancer` service. To assign it an external IP on our local machine, we must run `minikube tunnel`.
 
 **Open a new terminal window** and run:
 
@@ -198,27 +198,27 @@ minikube tunnel
 
 _Note: This command requires `sudo` privileges and must remain running._
 
-### 6.2 Verify Access
+### 6.2 Verify access
 
-**macOS Users**: The domain `*.localhost` automatically resolves to `127.0.0.1`.
+**macOS users**: The domain `*.localhost` automatically resolves to `127.0.0.1`.
 
-**Linux Users**: The domain `*.localhost` typically resolves to `127.0.0.1` by default on most distributions.
+**Linux users**: The domain `*.localhost` typically resolves to `127.0.0.1` by default on most distributions.
 
-**Windows Users**: You may need to add entries to your `hosts` file (`C:\Windows\System32\drivers\etc\hosts`):
+**Windows users**: We may need to add entries to our `hosts` file (`C:\Windows\System32\drivers\etc\hosts`):
 
 ```
 127.0.0.1 whoami.localhost
 127.0.0.1 dashboard.localhost
 ```
 
-1.  **Whoami App**: [http://whoami.localhost](http://whoami.localhost)
-2.  **Traefik Dashboard**: [http://dashboard.localhost](http://dashboard.localhost)
+1.  **Whoami app**: [http://whoami.localhost](http://whoami.localhost)
+2.  **Traefik dashboard**: [http://dashboard.localhost](http://dashboard.localhost)
 
-## Step 7: Install Argo Rollouts Gateway API Plugin
+## Step 7: Install the Argo Rollouts Gateway API plugin
 
-To use Argo Rollouts with the Gateway API, you need to install the traffic router plugin.
+To use Argo Rollouts with the Gateway API, we need to install the traffic router plugin.
 
-### 7.1 Configure the Plugin
+### 7.1 Configure the plugin
 
 Update the Argo Rollouts values file to configure the Gateway API plugin via `initContainers`
 
@@ -250,7 +250,7 @@ controller:
       mountPath: /plugins
 ```
 
-Upgrade the helm chart with:
+Upgrade the Helm chart with:
 
 ```bash
 helm upgrade argo-rollouts argo/argo-rollouts \
@@ -272,11 +272,11 @@ kubectl rollout restart deployment -n argo-rollouts argo-rollouts
 ### Troubleshooting
 
 - **"Connection Refused"**: Ensure `minikube tunnel` is running.
-- **"404 Not Found"**: Ensure the `HTTPRoute` is created and the `hostnames` match the URL you are visiting.
+- **"404 Not Found"**: Ensure the HTTPRoute is created and the `hostnames` match the URL we are visiting.
 
-## Useful Resources
+## Helpful resources
 
-- [Traefik & Kubernetes with Gateway API](https://doc.traefik.io/traefik/reference/install-configuration/providers/kubernetes/kubernetes-gateway/)
-- [Traefik Helm Chart](https://artifacthub.io/packages/helm/traefik/traefik)
-- [Argo Rollouts Gateway API Plugin Installation Guide](https://rollouts-plugin-trafficrouter-gatewayapi.readthedocs.io/en/latest/installation/#installing-the-plugin-via-init-containers)
-- [Traefik Kubernetes Setup](https://doc.traefik.io/traefik/setup/kubernetes/)
+- [Traefik: Kubernetes Gateway API provider](https://doc.traefik.io/traefik/reference/install-configuration/providers/kubernetes/kubernetes-gateway/)
+- [Artifact Hub: Traefik Helm chart](https://artifacthub.io/packages/helm/traefik/traefik)
+- [Argo Rollouts Gateway API plugin: Installation](https://rollouts-plugin-trafficrouter-gatewayapi.readthedocs.io/en/latest/installation/#installing-the-plugin-via-init-containers)
+- [Traefik: Kubernetes setup](https://doc.traefik.io/traefik/setup/kubernetes/)

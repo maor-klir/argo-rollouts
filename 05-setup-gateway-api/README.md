@@ -254,7 +254,7 @@ Upgrade the Helm chart with:
 
 ```bash
 helm upgrade argo-rollouts argo/argo-rollouts \
-  --version 2.40.5 \
+  --version 2.43.12 \
   --namespace argo-rollouts \
   --create-namespace \
   --install \

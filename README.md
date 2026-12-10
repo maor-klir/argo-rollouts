@@ -23,7 +23,8 @@ The labs pin these versions:
 
 | Component | Version | Lab |
 |---|---|---|
-| Argo Rollouts | Helm chart `argo-rollouts` 2.40.5 | 01, 05 |
+| Argo Rollouts | Helm chart `argo-rollouts` 2.43.12 | 01, 05 |
+| `kubectl argo rollouts` plugin | v1.10.2 | 01 |
 | Gateway API CRDs | v1.4.0, standard channel | 05 |
 | Traefik | Helm chart `traefik` 37.4.0 | 05 |
 | Argo Rollouts Gateway API plugin | v0.8.0 | 05 |

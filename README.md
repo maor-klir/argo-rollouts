@@ -1,94 +1,46 @@
-# Argo CD and Argo Rollouts for GitOps: The Definitive Guide
+# Argo Rollouts
 
-This repository contains the code and materials for the **Argo Rollouts** section of my **Argo CD & Argo Rollouts** course.
+<p align="center">
+  <img alt="The Argo Rollouts mascot" src=".github/assets/argo-rollouts.svg" width="350">
+</p>
 
-If you are looking for the **Argo CD** materials, please check the [Argo CD Repository](https://github.com/lm-academy/argocd-course).
+Labs and notes from the Argo Rollouts section of Lauro Müller's course [Argo CD and Argo Rollouts for GitOps: The Definitive Guide](https://www.udemy.com/course/argo-cd-rollouts-gitops) on Udemy.
+Work in progress.
 
-### ➡️ Course link (with a big discount 🙂): [https://www.lauromueller.com/courses/argo-cd-rollouts](https://www.lauromueller.com/courses/argo-cd-rollouts)
+The labs come from the course repository, [lm-academy/argo-rollouts-course](https://github.com/lm-academy/argo-rollouts-course).
+This copy numbers them in lecture order and adapts them to the cluster below, and adds a note on each topic as its labs are done.
 
-### Check my other courses:
+**Further course materials:**
 
-- 👉 [Prompt Engineering for Developers: The Definitive Guide](https://www.lauromueller.com/courses/prompt-engineering)
-- 👉 [Python for DevOps: Mastering Real-World Automation](https://www.lauromueller.com/courses/python-devops)
-- 👉 [The Complete Docker and Kubernetes Course: From Zero to Hero](https://www.lauromueller.com/courses/docker-kubernetes)
-- 👉 [The Definitive Helm Course: From Beginner to Master](https://www.lauromueller.com/courses/definitive-helm-course)
-- 👉 [Mastering Terraform: From Beginner to Expert](https://www.lauromueller.com/courses/mastering-terraform)
-- 👉 [Mastering GitHub Actions: From Beginner to Expert](https://www.lauromueller.com/courses/mastering-github-actions)
-- 👉 [Write better code: 20 code smells and how to get rid of them](https://www.lauromueller.com/courses/writing-clean-code)
+- [Aboard the Argo: labs and notes from the course's Argo CD section](https://github.com/maor-klir/aboard-the-argo)
 
-## Welcome!
+## Setup the labs assume
 
-I'm thrilled to have you here! This repository contains all the code, examples, and supplementary materials for the Progressive Delivery portion of the course. My goal is to provide you with practical, real-world examples that will help you master Argo Rollouts on Kubernetes.
+The labs run on the same [k3d](https://k3d.io) cluster as the Argo CD labs, on an always-on home server driven from a laptop over the LAN.
+Its setup, TLS SANs, and kubeconfig handling are in notes 01–03 of [Aboard the Argo](https://github.com/maor-klir/aboard-the-argo/tree/main/00-notes).
 
-### 🔗 Further Course Materials
+The labs pin these versions:
 
-- [Argo CD Example Apps](https://github.com/lm-academy/argocd-example-apps)
-- [Argo CD Example Apps Labs](https://github.com/lm-academy/argocd-example-apps-labs)
-- [Argo CD Repository (Course Companion)](https://github.com/lm-academy/argocd-course)
+| Component | Version | Lab |
+|---|---|---|
+| Argo Rollouts | Helm chart `argo-rollouts` 2.40.5 | 01, 05 |
+| Gateway API CRDs | v1.4.0, standard channel | 05 |
+| Traefik | Helm chart `traefik` 37.4.0 | 05 |
+| Argo Rollouts Gateway API plugin | v0.8.0 | 05 |
+| Prometheus | Helm chart `prometheus` 27.49.0 | 08 |
 
-## 🚀 Getting Started
+- The `kubectl argo rollouts` plugin, for the CLI and the dashboard.
+- The cluster is shared with the Argo CD and Helm labs, so the labs never delete the cluster or other labs' resources.
 
-To run the code examples, you'll need a Kubernetes cluster and some command-line tools installed.
+## Layout
 
-### Prerequisites
+- `00-notes/`: one note per topic, numbered in decades per course section, written once a topic's labs are done.
+- One folder per lab, from `01-installing-argo-rollouts/` to `10-analysis-blue-green/`, numbered in lecture order, each with a `README.md` and the lab's manifests. `05-setup-gateway-api/` is a setup guide rather than a lab.
+- Labs that send test traffic have a `test-requests.sh`; `test-requests.ps1` is the Windows version.
 
-1.  **Kubernetes Cluster**: You can use a local cluster like [Minikube](https://minikube.sigs.k8s.io/docs/start/), [Kind](https://kind.sigs.k8s.io/), or [Docker Desktop](https://docs.docker.com/desktop/kubernetes/).
-2.  **kubectl**: The Kubernetes command-line tool. [Installation guide](https://kubernetes.io/docs/tasks/tools/).
-3.  **Argo Rollouts CLI**: Command-line interface for Argo Rollouts. [Installation guide](https://argoproj.github.io/argo-rollouts/installation/#kubectl-plugin-installation).
-
-### Repository Setup
-
-1.  **Clone the Repository**
-
-    ```bash
-    git clone https://github.com/lm-academy/argo-rollouts-code.git
-    cd argo-rollouts-code
-    ```
-
-## 📚 Repository Structure
-
-This repository covers the following topics:
-
-- **installing-argo-rollouts**: Introduction to Argo Rollouts. Installing the controller and the kubectl plugin.
-- **first-rollout**: Rollouts Basics. Creating your first Rollout and understanding the difference from standard Deployments.
-- **blue-green**: Rollout Strategies. Implementing Blue-Green deployments to switch traffic between active and preview environments.
-- **canary**: Rollout Strategies. Implementing Canary deployments to gradually shift traffic to new versions.
-- **traffic-weighting**: Advanced Traffic Management. Using traffic weighting for granular control over canary steps.
-- **header-based-routing**: Implementing Header-Based Routing for targeted testing of canary revisions.
-- **setup-gateway-api**: Setting up the Kubernetes Gateway API and Traefik to enable advanced traffic management features.
-- **setup-prometheus**: Setting up Prometheus to collect metrics for analysis.
-- **analysis-blue-green**: Implementing Analysis Runs for Blue-Green deployments to automate promotion based on metrics.
-- **analysis-canary**: Implementing Analysis Runs for Canary deployments to automate promotion based on metrics.
-
-## 🛠️ Helper Scripts
-
-This repository includes helper scripts to simulate traffic and test your rollouts.
-
-### `test-requests.sh` (Linux/macOS)
-
-Located in various folders (for example, `analysis-blue-green/test-requests.sh`), this Bash script sends requests to your application.
-
-**Usage:**
-
-```bash
-./test-requests.sh [URL] [COUNT] [SLEEP]
-./test-requests.sh --tester  # Sends x-canary: true header
-```
-
-### `test-requests.ps1` (Windows)
-
-Located in the root folder, this PowerShell script provides equivalent functionality for Windows users.
-
-**Usage:**
-
-```powershell
-.\test-requests.ps1 -Url "http://localhost" -Count 100
-.\test-requests.ps1 -Tester  # Sends x-canary: true header
-```
-
-**Note on Differences:**
-
-- The Bash script uses double-dash flags (such as `--tester`) and positional arguments.
-- The PowerShell script uses standard PowerShell parameters (such as `-Tester`, `-Url`).
-
-I'm looking forward to seeing you in the course!
+| Section | Labs | Notes |
+|---|---|---|
+| Getting started | [01](01-installing-argo-rollouts/) installing Argo Rollouts, [02](02-first-rollout/) the first Rollout | not yet |
+| Deployment strategies | [03](03-blue-green/) blue-green, [04](04-canary/) canary | not yet |
+| Traffic management | [05](05-setup-gateway-api/) Traefik and the Gateway API, [06](06-traffic-weighting/) traffic weighting, [07](07-header-based-routing/) header-based routing | not yet |
+| Analysis | [08](08-setup-prometheus/) Prometheus, [09](09-analysis-canary/) canary analysis, [10](10-analysis-blue-green/) blue-green pre-promotion analysis | not yet |

@@ -41,7 +41,7 @@ The labs pin these versions:
 
 | Section | Labs | Notes |
 |---|---|---|
-| Getting started | [01](01-installing-argo-rollouts/) installing Argo Rollouts, [02](02-first-rollout/) the first Rollout | not yet |
+| Getting started | [01](01-installing-argo-rollouts/) installing Argo Rollouts, [02](02-first-rollout/) the first Rollout | 11–15: limitations of Deployments, installing Argo Rollouts, the dashboard, the Rollout CRD, managing Rollouts with the plugin |
 | Deployment strategies | [03](03-blue-green/) blue-green, [04](04-canary/) canary | not yet |
 | Traffic management | [05](05-setup-gateway-api/) Traefik and the Gateway API, [06](06-traffic-weighting/) traffic weighting, [07](07-header-based-routing/) header-based routing | not yet |
 | Analysis | [08](08-setup-prometheus/) Prometheus, [09](09-analysis-canary/) canary analysis, [10](10-analysis-blue-green/) blue-green pre-promotion analysis | not yet |

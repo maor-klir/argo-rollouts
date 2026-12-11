@@ -46,7 +46,7 @@ else
     COUNT_DISP="$COUNT"
 fi
 
-echo -e "🚀 Sending requests to ${YELLOW}$URL${NC} (Count: $COUNT_DISP, Sleep: ${SLEEP}s)"
+echo -e "Sending requests to ${YELLOW}$URL${NC} (Count: $COUNT_DISP, Sleep: ${SLEEP}s)"
 echo "---------------------------------------------------"
 
 i=1

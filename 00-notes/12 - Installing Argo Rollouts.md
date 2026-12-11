@@ -41,6 +41,7 @@ Argo Rollouts does not need Argo CD: it *"does NOT require that you also have in
 
 The chart runs two controller Pods, from its `controller.replicas` default of `2`.
 The FAQ explains: *"A k8s cluster can run multiple replicas of Argo-rollouts controllers to achieve HA. To enable this feature, run the controller with --leader-elect flag and increase the number of replicas in the controller's deployment manifest."*
+
 The chart passes `--leader-elect`, and the Pod that holds the Lease `argo-rollouts-controller-lock` in the `argo-rollouts` namespace is the one that acts.
 
 ## Installing with Helm
@@ -102,6 +103,7 @@ The Kubernetes RBAC docs describe the mechanism: *"To add rules to the `admin`, 
 A user bound to `edit` in a namespace can therefore manage Rollouts there without any extra Role.
 
 `installCRDs` and `keepCRDs` both default to `true`; the chart README describes them as *"Install and upgrade CRDs"* and *"Keep CRD's on helm uninstall"*.
+
 `keepCRDs` adds the annotation `helm.sh/resource-policy: keep` to each CRD, which *"instructs Helm to skip deleting this resource when a helm operation (such as helm uninstall, helm upgrade or helm rollback) would result in its deletion."*
 So `helm uninstall` leaves the CRDs, and every Rollout object with them, in the cluster.
 

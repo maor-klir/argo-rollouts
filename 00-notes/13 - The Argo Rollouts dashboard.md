@@ -26,6 +26,7 @@ It opens on the context's namespace, and the plugin's global `-n` flag selects a
 
 The `127.0.0.1` default arrived in `v1.8.5`, `v1.9.2`, and `v1.10.1`: *"The dashboard server binds to 127.0.0.1 by default instead of 0.0.0.0."*
 Before that, the dashboard listened on every interface of our machine; the docs add *"Pass --address 0.0.0.0 to the dashboard command to expose the local dashboard in all interfaces to bring back the previous behavior."*
+
 The `v1.10.0` plugin that the Homebrew tap installed on 2026-12-10 predates the change, which is one reason **12 - Installing Argo Rollouts** uses the `v1.10.2` download.
 
 ## The dashboard in the cluster
